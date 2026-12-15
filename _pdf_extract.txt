@@ -1,0 +1,110 @@
+--- PAGE 1 ---
+Курсовая работа по ООП
+Необходимо разработать RESTful API панели администратора на основе ASP.NET Core
+Web API для существующей базы данных, реализованной в дисциплине "Базы данных".
+API должно быть построено на слоистой архитектуре и разделено на четыре отдельных
+проекта.
+Цель
+Основной целью является создание функционального и масштабируемого API, которое
+обеспечивает безопасную аутентификацию и авторизацию пользователей с помощью
+JWT-токенов.
+Требования
+1. Архитектура (Разделить решение на 4 проекта):
+Data : Модели сущностей БД.
+Repositories : Интерфейсы и реализации репозиториев, контекст БД и миграции.
+Services : Интерфейсы и реализации сервисов.
+Web API : Основной проект с контроллерами и настройкой JWT-аутентификации.
+2. Технологии:
+Использовать Entity Framework Core для взаимодействия с БД.
+Реализовать DTO с валидацией для передачи и получения данных.
+Настроить JWT-аутентификацию и авторизацию.
+Используйте Git для контроля версий
+3. Контроллеры:
+В основном контроллеры должны содержать методы создания, получения,
+обновления и удаления сущности. Получение должно быть реализовано как для
+получения конкретной сущности, так и для получения всех сущностей. Если
+предполагается, что у данной сущности в БД будет большое количество записей, то
+нужно реализовать метод получения списка сущностей с пагинацией, поиском,
+фильтрацией и сортировкой.
+Если предполагается у каких-либо сущностей использование файлов(например
+изображения), нужно реализовать возможность загрузки файлов на сервер, а в
+сущность указывать путь до этого файла.
+Так как вы создаете backend для панели администратора, то все маршруты должны
+быть защищены проверкой авторизации
+--- PAGE 2 ---
+Примеры некоторых данных:
+Product.cs
+4. Тестирование:
+Модульное.
+Интеграционное.
+5. Дополнительные требования:
+Использовать AutoMapper для маппинга между Entity и DTO.
+Настроить логирование в сервисах.
+Настроить Swagger для документации.
+1. Сущность продукта (Содержится в проекте Data ):
+public class Product {
+public int Id { get; set; }
+[Required]
+public string Name { get; set; }
+public decimal Price { get; set; }
+}
+2. Реализация интерфейса и репозитория:
+// Repositories/Interfaces/IProductRepository.cs
+public interface IProductRepository {
+Task<Product> GetByIdAsync(int id);
+Task AddAsync(Product product);
+}
+// Repositories/Implementations/ProductRepository.cs
+public class ProductRepository : IProductRepository {
+private readonly AppDbContext _context;
+public ProductRepository(AppDbContext context) {
+_context = context;
+}
+public async Task<Product> GetByIdAsync(int id) {
+return await _context.Products.FindAsync(id);
+}
+}
+3. Реализация DTO с валидацией
+--- PAGE 3 ---
+// Web API/DTOs/ProductDto.cs
+public class ProductDto {
+public int Id { get; set; }
+[Required(ErrorMessage = "Название обязательно")]
+[StringLength(100, MinimumLength = 3)]
+public string Name { get; set; }
+[Range(0.01, 1000000)]
+public decimal Price { get; set; }
+}
+4. Реализация контроллера:
+// Web API/Controllers/ProductsController.cs
+[ApiController]
+[Route("api/[controller]")]
+[Authorize]
+public class ProductsController : ControllerBase {
+private readonly IProductService _service;
+[HttpPost]
+[ProducesResponseType(201)]
+[ProducesResponseType(400)]
+public async Task<IActionResult> Create(ProductDto dto) {
+if (!ModelState.IsValid)
+return BadRequest(ModelState);
+var result = await _service.CreateProductAsync(dto);
+return CreatedAtAction(nameof(GetById), new { id = result.Id },
+result);
+}
+}
+5. Пример unit-теста:
+[Fact]
+public void Invalid_DTO_Returns_ValidationErrors() {
+var dto = new ProductDto { Name = "A", Price = -10 };
+var context = new ValidationContext(dto);
+var results = new List<ValidationResult>();
+bool isValid = Validator.TryValidateObject(dto, context, results, true);
+--- PAGE 4 ---
+В результате у вас должно быть:
+Assert.False(isValid);
+Assert.Equal(2, results.Count);
+}
+1. Реализованное рабочее решение.
+2. Скриншоты прохождения всех тестов.
+3. Подготовлен отчет.

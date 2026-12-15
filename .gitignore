@@ -1,0 +1,15 @@
+# dotnet
+bin/
+obj/
+*.user
+.vs/
+
+# базы и локальные файлы
+*.db
+*.sqlite
+
+# загруженные изображения (генерируются во время работы)
+src/StoreAdmin.WebApi/wwwroot/images/
+
+# логи
+*.log
