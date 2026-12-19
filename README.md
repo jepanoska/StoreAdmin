@@ -8,7 +8,7 @@
 
 ```powershell
 # 1) скачай проект
-git clone https://github.com/<твой-логин>/StoreAdmin.git
+git clone https://github.com/jepanoska/StoreAdmin.git
 cd StoreAdmin
 
 # 2) запусти скрипт автоустановки (от имени администратора)
