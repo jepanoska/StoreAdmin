@@ -2,6 +2,25 @@
 
 Курсовая работа по ООП. ASP.NET Core Web API на слоистой архитектуре (4 проекта) для администрирования интернет-магазина. Аутентификация и авторизация через JWT.
 
+## 🚀 Быстрый старт на любом компьютере (Windows)
+
+Нужны только Windows и интернет. Скрипт сам поставит .NET 8 SDK и PostgreSQL 16, соберёт и запустит проект.
+
+```powershell
+# 1) скачай проект
+git clone https://github.com/<твой-логин>/StoreAdmin.git
+cd StoreAdmin
+
+# 2) запусти скрипт автоустановки (от имени администратора)
+powershell -ExecutionPolicy Bypass -File setup.ps1
+```
+
+После этого открой в браузере **http://localhost:5080/swagger**.
+
+Если хочешь поставить всё вручную — см. раздел «Предварительные требования» ниже.
+
+> Примечание: строка подключения к БД задана в `src/StoreAdmin.WebApi/appsettings.json` под `postgres`/`postgres` (порт 5432). Если у тебя другой пароль/порт — поменяй её там.
+
 ## Технологии
 - .NET 8, ASP.NET Core Web API
 - Entity Framework Core + PostgreSQL (Npgsql)
