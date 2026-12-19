@@ -1,87 +1,117 @@
-# StoreAdmin — RESTful API панели администратора
+# StoreAdmin
 
-Курсовая работа по ООП. ASP.NET Core Web API на слоистой архитектуре (4 проекта) для администрирования интернет-магазина. Аутентификация и авторизация через JWT.
+RESTful API панели администратора интернет-магазина на базе ASP.NET Core Web API. Решение построено по слоистой архитектуре и разделено на четыре независимых проекта: модели данных, репозитории, сервисы и веб-слой. Аутентификация и авторизация выполнены на основе JWT-токенов.
 
-## 🚀 Быстрый старт на любом компьютере (Windows)
+## Стек
 
-Нужны только Windows и интернет. Скрипт сам поставит .NET 8 SDK и PostgreSQL 16, соберёт и запустит проект.
+| Область | Технология |
+|---|---|
+| Платформа | .NET 8 |
+| Фреймворк | ASP.NET Core Web API |
+| Доступ к данным | Entity Framework Core (Npgsql) |
+| База данных | PostgreSQL 16 |
+| Аутентификация | JWT (Microsoft.AspNetCore.Authentication.JwtBearer) |
+| Маппинг | AutoMapper |
+| Документация | Swagger / OpenAPI (Swashbuckle) |
+| Тестирование | xUnit, Moq, WebApplicationFactory |
 
-```powershell
-# 1) скачай проект
-git clone https://github.com/<твой-логин>/StoreAdmin.git
-cd StoreAdmin
+## Архитектура решения
 
-# 2) запусти скрипт автоустановки (от имени администратора)
-powershell -ExecutionPolicy Bypass -File setup.ps1
-```
-
-После этого открой в браузере **http://localhost:5080/swagger**.
-
-Если хочешь поставить всё вручную — см. раздел «Предварительные требования» ниже.
-
-> Примечание: строка подключения к БД задана в `src/StoreAdmin.WebApi/appsettings.json` под `postgres`/`postgres` (порт 5432). Если у тебя другой пароль/порт — поменяй её там.
-
-## Технологии
-- .NET 8, ASP.NET Core Web API
-- Entity Framework Core + PostgreSQL (Npgsql)
-- JWT-аутентификация (Microsoft.AspNetCore.Authentication.JwtBearer)
-- AutoMapper (маппинг Entity ↔ DTO)
-- Swagger (Swashbuckle) — документация API
-- xUnit + Moq + WebApplicationFactory — тесты
-
-## Структура решения
 | Проект | Назначение |
 |---|---|
-| `src/StoreAdmin.Data` | Модели сущностей БД (User, Category, Product, Order, OrderItem) |
+| `src/StoreAdmin.Data` | Модели сущностей (User, Category, Product, Order, OrderItem) |
 | `src/StoreAdmin.Repositories` | Контекст БД, интерфейсы и реализации репозиториев, миграции |
-| `src/StoreAdmin.Services` | DTO, интерфейсы и реализации сервисов, JWT, хеширование паролей |
-| `src/StoreAdmin.WebApi` | Контроллеры, настройка JWT/Swagger/AutoMapper, запуск |
+| `src/StoreAdmin.Services` | DTO с валидацией, интерфейсы и реализации сервисов, JWT, хеширование паролей |
+| `src/StoreAdmin.WebApi` | Контроллеры, настройка JWT, Swagger, AutoMapper |
 | `tests/StoreAdmin.Tests` | Модульные и интеграционные тесты |
 
-## Предварительные требования
+Зависимости направлены строго в одну сторону: `WebApi → Services → Repositories → Data`, что исключает циклические ссылки и упрощает сопровождение.
+
+## Возможности
+
+- Полный CRUD по сущностям (категории, товары, заказы).
+- Пагинация, поиск, фильтрация и сортировка списка товаров.
+- Загрузка изображений товаров (файл сохраняется на диск, в БД хранится путь).
+- JWT-аутентификация; все маршруты защищены, удаление доступно только роли `Admin`.
+- Хеширование паролей PBKDF2.
+- Логирование в сервисах через `ILogger<T>`.
+- Документация Swagger с поддержкой Bearer-авторизации.
+- Модульные (Moq) и интеграционные (WebApplicationFactory) тесты.
+
+## Требования
+
 - .NET 8 SDK
 - PostgreSQL 16 (порт 5432, пользователь `postgres`, пароль `postgres`)
 
-## Запуск
+## Установка и запуск
 
-1. Строка подключения задана в `src/StoreAdmin.WebApi/appsettings.json`:
-   `Host=localhost;Port=5432;Database=storeadmin;Username=postgres;Password=postgres`
-   (при необходимости поправьте под свою БД).
+### Быстрая установка (Windows)
 
-2. Запуск приложения (миграции и демо-данные применятся автоматически):
-   ```
-   dotnet run --project src/StoreAdmin.WebApi
-   ```
+Скрипт `setup.ps1` устанавливает .NET 8 SDK и PostgreSQL 16 (если отсутствуют), собирает и запускает приложение.
 
-3. Swagger: http://localhost:5080/swagger
-
-4. Демо-учётки (создаются при первом запуске):
-   - `admin` / `admin123` (роль Admin)
-   - `manager` / `manager123` (роль Manager)
-
-## Запуск тестов
+```powershell
+git clone https://github.com/jepanoska/StoreAdmin.git
+cd StoreAdmin
+powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
+
+После запуска API доступно по адресу `http://localhost:5080/swagger`.
+
+### Ручной запуск
+
+1. Укажите строку подключения в `src/StoreAdmin.WebApi/appsettings.json` (по умолчанию — `postgres`/`postgres`).
+2. Выполните:
+
+```powershell
+dotnet run --project src/StoreAdmin.WebApi
+```
+
+Миграции и демонстрационные данные применяются автоматически при первом запуске.
+
+Демонстрационные учётные записи (создаются при первом запуске):
+
+| Логин | Пароль | Роль |
+|---|---|---|
+| `admin` | `admin123` | Admin |
+| `manager` | `manager123` | Manager |
+
+## Тестирование
+
+```powershell
 dotnet test
 ```
 
-## Как пользоваться API (Swagger)
-1. Откройте `/swagger`, нажмите кнопку **Authorize**.
-2. Выполните `POST /api/auth/login` с телом `{"username":"admin","password":"admin123"}`.
-3. Вставьте полученный токен в поле авторизации (формат `Bearer <токен>`).
-4. Выполняйте запросы к `/api/products`, `/api/categories`, `/api/orders`.
+## Аутентификация
 
-## Основные эндпоинты
+1. `POST /api/auth/login` с телом `{"username":"admin","password":"admin123"}` возвращает JWT-токен.
+2. Передайте токен в заголовке `Authorization: Bearer <token>`.
+3. Запросы без токена возвращают `401 Unauthorized`.
+
+## API
+
 | Метод | Маршрут | Доступ |
 |---|---|---|
-| POST | `/api/auth/login` | без токена |
-| POST | `/api/auth/register` | без токена |
-| GET/POST | `/api/products` | авторизация |
-| GET/PUT/DELETE | `/api/products/{id}` | авторизация (DELETE — только Admin) |
-| POST | `/api/products/{id}/image` | загрузка изображения |
-| GET/POST | `/api/categories` | авторизация |
-| GET/PUT/DELETE | `/api/categories/{id}` | авторизация |
-| GET/POST | `/api/orders` | авторизация |
-| PATCH/DELETE | `/api/orders/{id}` | авторизация |
+| POST | `/api/auth/login` | анонимный |
+| POST | `/api/auth/register` | анонимный |
+| GET / POST | `/api/products` | авторизация |
+| GET / PUT / DELETE | `/api/products/{id}` | авторизация (DELETE — только Admin) |
+| POST | `/api/products/{id}/image` | авторизация |
+| GET / POST | `/api/categories` | авторизация |
+| GET / PUT / DELETE | `/api/categories/{id}` | авторизация |
+| GET / POST | `/api/orders` | авторизация |
+| PATCH / DELETE | `/api/orders/{id}` | авторизация |
 
-Список товаров поддерживает пагинацию, поиск, фильтрацию и сортировку:
-`GET /api/products?search=ноут&categoryId=1&minPrice=1000&maxPrice=100000&sortBy=price&descending=true&page=1&pageSize=10`
+Список товаров поддерживает параметры запроса:
+
+```
+GET /api/products?search=ноут&categoryId=1&minPrice=1000&maxPrice=100000&sortBy=price&descending=true&page=1&pageSize=10
+```
+
+| Параметр | Описание |
+|---|---|
+| `search` | полнотекстовый поиск по названию и описанию |
+| `categoryId` | фильтр по категории |
+| `minPrice`, `maxPrice` | фильтр по цене |
+| `sortBy` | поле сортировки (`id`, `name`, `price`, `stock`) |
+| `descending` | направление сортировки |
+| `page`, `pageSize` | пагинация |
