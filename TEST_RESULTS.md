@@ -85,4 +85,4 @@
 - Нехватка остатка при покупке: API возвращает `400 Bad Request` с сообщением, остаток не меняется, корзина на клиенте сохраняется.
 - Вход (`admin / admin123`) → `/swagger` с автоматической авторизацией.
 
-Скриншоты: `screenshots/frontend-storefront.png`, `screenshots/frontend-product-modal.png`, `screenshots/frontend-cart.png`, `screenshots/frontend-out-of-stock.png`, `screenshots/frontend-admin-login.png`, `screenshots/frontend-swagger-authorized.png`, сводка — `screenshots/tests-passed.png`.
+Скриншоты: `screenshots/frontend-storefront.png`, `screenshots/frontend-product-modal.png`, `screenshots/frontend-cart.png`, `screenshots/frontend-out-of-stock.png`, `screenshots/frontend-admin-login.png`, `screenshots/frontend-swagger-authorized.png`, `screenshots/swagger.png`, результаты тестов в консоли — `screenshots/console-backend-tests.png` и `screenshots/console-frontend-tests.png`.

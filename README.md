@@ -143,7 +143,12 @@ cd frontend
 npm test
 ```
 
-Результаты последнего прогона: [`TEST_RESULTS.md`](TEST_RESULTS.md) (сырые логи — в `test-results/`). Скриншоты интерфейса и сводка тестов — в `screenshots/`.
+Результаты последнего прогона: [`TEST_RESULTS.md`](TEST_RESULTS.md) (сырые логи — в `test-results/`). Скриншоты интерфейса и консольные результаты тестов — в `screenshots/`.
+
+## Отчёты
+
+- `Отчёт_API_StoreAdmin.docx` — отчёт по серверной части (RESTful API, ASP.NET Core, PostgreSQL).
+- `Отчёт_Клиентский_интерфейс_StoreAdmin.docx` — отчёт по клиентскому интерфейсу (React + TypeScript).
 
 ## Аутентификация
 
