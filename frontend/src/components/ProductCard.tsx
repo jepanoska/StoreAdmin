@@ -13,7 +13,7 @@ export function ProductCard({ product, onOpen, onAdd, cartQuantity = 0 }: Produc
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean);
-  const visibleSpecs = specs.slice(0, 3);
+  const visibleSpecs = specs.slice(0, 2);
 
   return (
     <article
@@ -51,10 +51,12 @@ export function ProductCard({ product, onOpen, onAdd, cartQuantity = 0 }: Produc
           </ul>
         )}
         <div className="product-footer">
-          <span className="product-price">{formatPrice(product.price)}</span>
-          <span className={`product-stock ${product.stock > 0 ? 'in-stock' : 'out-of-stock'}`}>
-            {stockLabel(product.stock)}
-          </span>
+          <div className="product-price-row">
+            <span className="product-price">{formatPrice(product.price)}</span>
+            <span className={`product-stock ${product.stock > 0 ? 'in-stock' : 'out-of-stock'}`}>
+              {stockLabel(product.stock)}
+            </span>
+          </div>
           <button
             type="button"
             className="btn btn-primary btn-add"

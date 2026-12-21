@@ -24,8 +24,9 @@ describe('ProductCard', () => {
     expect(screen.getByText('Ноутбуки')).toBeInTheDocument();
     expect(screen.getByText('Компактный ультрабук для работы.')).toBeInTheDocument();
     expect(screen.getByText('Экран: 13.4" OLED')).toBeInTheDocument();
-    expect(screen.getByText('ОЗУ: 16 ГБ')).toBeInTheDocument();
-    expect(screen.getByText(/и ещё 1/)).toBeInTheDocument();
+    expect(screen.getByText('Процессор: Intel Core i7')).toBeInTheDocument();
+    expect(screen.queryByText('ОЗУ: 16 ГБ')).not.toBeInTheDocument();
+    expect(screen.getByText(/и ещё 2/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'В корзину' })).toBeInTheDocument();
     expect(screen.getByText(/120/)).toBeInTheDocument();
     expect(screen.getByText('В наличии: 5 шт.')).toBeInTheDocument();

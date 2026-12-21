@@ -14,34 +14,35 @@ public static class DbSeeder
         string Description,
         string Specifications,
         decimal Price,
-        int Stock);
+        int Stock,
+        string ImagePath);
 
     private static readonly DemoProduct[] DemoProducts =
     {
         new("Ноутбуки", "Ноутбук Dell XPS 13",
             "Компактный ультрабук для работы и учёбы.",
             "Экран: 13.4\" OLED\nПроцессор: Intel Core i7-1360P\nОЗУ: 16 ГБ\nНакопитель: SSD 512 ГБ\nВес: 1.26 кг",
-            120000, 5),
+            120000, 5, "images/products/dell-xps-13.jpg"),
         new("Ноутбуки", "Ноутбук Lenovo ThinkPad",
             "Надёжный бизнес-ноутбук с классической клавиатурой.",
             "Экран: 14\" IPS\nПроцессор: Intel Core i5-1335U\nОЗУ: 16 ГБ\nНакопитель: SSD 512 ГБ\nВес: 1.4 кг",
-            95000, 12),
+            95000, 12, "images/products/lenovo-thinkpad.jpg"),
         new("Смартфоны", "iPhone 15 Pro",
             "Флагманский смартфон Apple в титановом корпусе.",
             "Экран: 6.1\" Super Retina XDR\nПроцессор: A17 Pro\nПамять: 256 ГБ\nКамера: 48 Мп\nАвтономность: до 23 ч видео",
-            150000, 8),
+            150000, 8, "images/products/iphone-15-pro.jpg"),
         new("Смартфоны", "Samsung Galaxy S24",
             "Компактный флагман Samsung с ярким экраном.",
             "Экран: 6.2\" Dynamic AMOLED 2X\nПроцессор: Exynos 2400\nПамять: 256 ГБ\nКамера: 50 Мп\nАккумулятор: 4000 мА·ч",
-            90000, 20),
+            90000, 20, "images/products/samsung-galaxy-s24.jpg"),
         new("Аксессуары", "Мышь Logitech MX Master",
             "Эргономичная беспроводная мышь для работы.",
             "Подключение: Bluetooth / USB-ресивер\nСенсор: 8000 DPI\nПитание: до 70 дней\nКнопок: 7",
-            8500, 50),
+            8500, 50, "images/products/logitech-mx-master.jpg"),
         new("Аксессуары", "Клавиатура Keychron K2",
             "Компактная механическая клавиатура с подсветкой.",
             "Раскладка: 75% (84 клавиши)\nПереключатели: Gateron Brown\nПодключение: Bluetooth / USB-C\nПодсветка: RGB",
-            11000, 30),
+            11000, 30, "images/products/keychron-k2.jpg"),
     };
 
     public static async Task SeedAsync(IServiceProvider services, ILogger logger)
@@ -99,6 +100,10 @@ public static class DbSeeder
             product.Price = demo.Price;
             product.Stock = demo.Stock;
             product.CategoryId = categoryIds[demo.Category];
+            if (string.IsNullOrEmpty(product.ImagePath))
+            {
+                product.ImagePath = demo.ImagePath;
+            }
         }
 
         await db.SaveChangesAsync();

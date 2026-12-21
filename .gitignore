@@ -8,8 +8,11 @@ obj/
 *.db
 *.sqlite
 
-# загруженные изображения (генерируются во время работы)
-src/StoreAdmin.WebApi/wwwroot/images/
+# загруженные пользователем изображения (генерируются во время работы);
+# статические фото демо-товаров хранятся в репозитории
+src/StoreAdmin.WebApi/wwwroot/images/*
+!src/StoreAdmin.WebApi/wwwroot/images/products/
+!src/StoreAdmin.WebApi/wwwroot/images/products/**
 
 # frontend
 frontend/node_modules/

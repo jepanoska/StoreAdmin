@@ -5,18 +5,18 @@
 
  RUN  v2.1.9 D:/oop/frontend
 
- тЬУ src/utils/format.test.ts (4 tests) 21ms
  тЬУ src/api/client.test.ts (6 tests) 9ms
+ тЬУ src/utils/format.test.ts (4 tests) 23ms
  тЬУ src/cart/CartContext.test.tsx (5 tests) 30ms
- тЬУ src/components/ProductCard.test.tsx (4 tests) 191ms
- тЬУ src/pages/CartPage.test.tsx (3 tests) 296ms
- тЬУ src/pages/CatalogPage.test.tsx (3 tests) 470ms
- тЬУ src/pages/AdminLoginPage.test.tsx (3 tests) 869ms
-   тЬУ AdminLoginPage > logs in, stores token and redirects to swagger 372ms
-   тЬУ AdminLoginPage > shows server error when login fails 337ms
+ тЬУ src/components/ProductCard.test.tsx (4 tests) 230ms
+ тЬУ src/pages/CartPage.test.tsx (3 tests) 319ms
+ тЬУ src/pages/CatalogPage.test.tsx (3 tests) 519ms
+ тЬУ src/pages/AdminLoginPage.test.tsx (3 tests) 920ms
+   тЬУ AdminLoginPage > logs in, stores token and redirects to swagger 389ms
+   тЬУ AdminLoginPage > shows server error when login fails 354ms
 
  Test Files  7 passed (7)
       Tests  28 passed (28)
-   Start at  09:59:00
-   Duration  3.05s (transform 322ms, setup 2.55s, collect 1.17s, tests 1.89s, environment 7.36s, prepare 947ms)
+   Start at  10:03:44
+   Duration  3.48s (transform 355ms, setup 2.94s, collect 1.20s, tests 2.05s, environment 8.94s, prepare 860ms)
 
