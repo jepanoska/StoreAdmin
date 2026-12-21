@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CartPage } from './CartPage';
 import { CART_KEY, CartProvider } from '../cart/CartContext';
@@ -61,5 +61,52 @@ describe('CartPage', () => {
     await user.click(screen.getByRole('button', { name: 'Очистить корзину' }));
 
     expect(screen.getByText(/В корзине нет товаров/)).toBeInTheDocument();
+  });
+
+  it('places order, clears cart and shows success', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ id: 7, totalAmount: 240000, status: 'Paid' }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const user = userEvent.setup();
+    renderCart([{ product, quantity: 2 }]);
+
+    await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent('Заказ №7');
+    expect(screen.getByRole('status')).toHaveTextContent('Покупка оформлена');
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('/api/public/checkout');
+    expect(init.method).toBe('POST');
+    expect(init.body).toBe(JSON.stringify({ items: [{ productId: 1, quantity: 2 }] }));
+
+    expect(screen.queryByText('Ноутбук Dell')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(JSON.parse(localStorage.getItem(CART_KEY) ?? '[]')).toEqual([]);
+    });
+  });
+
+  it('shows server error and keeps cart when checkout fails', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 400,
+        json: async () => ({ error: 'Недостаточно товара «Ноутбук Dell» на складе: доступно 1 шт.' }),
+      }),
+    );
+
+    const user = userEvent.setup();
+    renderCart([{ product, quantity: 2 }]);
+
+    await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Недостаточно товара');
+    expect(screen.getByText('Ноутбук Dell')).toBeInTheDocument();
+    expect(screen.getByText('Товаров в корзине: 2')).toBeInTheDocument();
   });
 });

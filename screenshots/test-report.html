@@ -35,8 +35,8 @@
     <div class="sub">Дата: 21.12.2026 · Backend: .NET 8 / xUnit · Frontend: Vitest / Testing Library</div>
 
     <div class="summary">
-      <div class="card passed"><div class="num">43</div><div class="label">Всего тестов</div></div>
-      <div class="card passed"><div class="num">43</div><div class="label">Пройдено</div></div>
+      <div class="card passed"><div class="num">50</div><div class="label">Всего тестов</div></div>
+      <div class="card passed"><div class="num">50</div><div class="label">Пройдено</div></div>
       <div class="card"><div class="num">0</div><div class="label">Не пройдено</div></div>
       <div class="card"><div class="num">0</div><div class="label">Пропущено</div></div>
     </div>
@@ -56,7 +56,7 @@
     </div>
 
     <div class="group">
-      <h2>Backend: интеграционные тесты (Integration) — 7</h2>
+      <h2>Backend: интеграционные тесты (Integration) — 10</h2>
       <ul>
         <li><span class="check">✔</span>ProductsApiTests.Get_Products_Without_Token_Returns_401<span class="badge int">integration</span></li>
         <li><span class="check">✔</span>ProductsApiTests.Get_Products_With_Token_Returns_200<span class="badge int">integration</span></li>
@@ -65,23 +65,26 @@
         <li><span class="check">✔</span>PublicApiTests.Get_Public_Categories_Without_Token_Returns_200<span class="badge int">integration</span></li>
         <li><span class="check">✔</span>PublicApiTests.Get_Public_Product_Existing_Returns_200<span class="badge int">integration</span></li>
         <li><span class="check">✔</span>PublicApiTests.Get_Public_Product_Missing_Returns_404<span class="badge int">integration</span></li>
+        <li><span class="check">✔</span>CheckoutApiTests.Checkout_Decreases_Stock_Exactly_By_Purchased_Quantity<span class="badge int">integration</span></li>
+        <li><span class="check">✔</span>CheckoutApiTests.Checkout_When_Buying_All_Remaining_Sets_Stock_To_Zero<span class="badge int">integration</span></li>
+        <li><span class="check">✔</span>CheckoutApiTests.Checkout_With_Insufficient_Stock_Returns_400_And_Keeps_Stock<span class="badge int">integration</span></li>
       </ul>
     </div>
 
     <div class="group">
-      <h2>Frontend: Vitest + Testing Library — 28 (7 файлов)</h2>
+      <h2>Frontend: Vitest + Testing Library — 32 (7 файлов)</h2>
       <ul>
-        <li><span class="check">✔</span>api/client.test.ts (6)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>api/client.test.ts (7)<span class="badge fe">frontend</span></li>
         <li><span class="check">✔</span>utils/format.test.ts (4)<span class="badge fe">frontend</span></li>
         <li><span class="check">✔</span>cart/CartContext.test.tsx (5)<span class="badge fe">frontend</span></li>
-        <li><span class="check">✔</span>components/ProductCard.test.tsx (4)<span class="badge fe">frontend</span></li>
-        <li><span class="check">✔</span>pages/CartPage.test.tsx (3)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>components/ProductCard.test.tsx (5)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>pages/CartPage.test.tsx (5)<span class="badge fe">frontend</span></li>
         <li><span class="check">✔</span>pages/CatalogPage.test.tsx (3)<span class="badge fe">frontend</span></li>
         <li><span class="check">✔</span>pages/AdminLoginPage.test.tsx (3)<span class="badge fe">frontend</span></li>
       </ul>
     </div>
 
-    <div class="footer">Итог: Backend 15/15 · Frontend 28/28 · Всего 43/43 · Не пройдено 0 · Пропущено 0</div>
+    <div class="footer">Итог: Backend 18/18 · Frontend 32/32 · Всего 50/50 · Не пройдено 0 · Пропущено 0</div>
   </div>
 </body>
 </html>

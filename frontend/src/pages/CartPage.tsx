@@ -1,9 +1,31 @@
+import { useState } from 'react';
+import { checkout } from '../api/client';
 import { useCart } from '../cart/CartContext';
 import { Header } from '../components/Header';
 import { formatPrice } from '../utils/format';
 
 export function CartPage() {
   const { items, totalItems, totalPrice, setQuantity, removeItem, clearCart } = useCart();
+  const [ordering, setOrdering] = useState(false);
+  const [orderError, setOrderError] = useState<string | null>(null);
+  const [orderSuccess, setOrderSuccess] = useState<string | null>(null);
+
+  const handleCheckout = async () => {
+    if (items.length === 0) return;
+    setOrderError(null);
+    setOrdering(true);
+    try {
+      const order = await checkout(
+        items.map((i) => ({ productId: i.product.id, quantity: i.quantity })),
+      );
+      clearCart();
+      setOrderSuccess(`Заказ №${order.id} оформлен на сумму ${formatPrice(order.totalAmount)}.`);
+    } catch (err: unknown) {
+      setOrderError(err instanceof Error ? err.message : 'Не удалось оформить заказ');
+    } finally {
+      setOrdering(false);
+    }
+  };
 
   return (
     <div className="app">
@@ -14,11 +36,29 @@ export function CartPage() {
           <p>{totalItems > 0 ? `Товаров в корзине: ${totalItems}` : 'Ваша корзина пока пуста.'}</p>
         </section>
 
-        {items.length === 0 ? (
+        {orderSuccess && (
+          <div className="order-success" role="status">
+            <strong>Покупка оформлена!</strong>
+            <span>{orderSuccess}</span>
+            <a href="#/" className="text-link">
+              Вернуться в каталог
+            </a>
+          </div>
+        )}
+
+        {orderError && (
+          <div className="form-error" role="alert">
+            {orderError}
+          </div>
+        )}
+
+        {items.length === 0 && !orderSuccess && (
           <div className="state-box">
             В корзине нет товаров. <a href="#/" className="text-link">Перейти в каталог</a>
           </div>
-        ) : (
+        )}
+
+        {items.length > 0 && (
           <div className="cart-layout">
             <div className="cart-items">
               {items.map(({ product, quantity }) => (
@@ -79,7 +119,20 @@ export function CartPage() {
                 <span>Сумма</span>
                 <span>{formatPrice(totalPrice)}</span>
               </div>
-              <button type="button" className="btn btn-primary btn-block" onClick={clearCart}>
+              <button
+                type="button"
+                className="btn btn-primary btn-block"
+                onClick={handleCheckout}
+                disabled={ordering}
+              >
+                {ordering ? 'Оформление…' : 'Оформить заказ'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-block"
+                onClick={clearCart}
+                disabled={ordering}
+              >
                 Очистить корзину
               </button>
               <a href="#/" className="btn btn-ghost btn-block cart-continue">

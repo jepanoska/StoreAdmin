@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, buildProductQuery, fetchProducts, getToken, login, setToken } from './client';
+import { ApiError, buildProductQuery, checkout, fetchProducts, getToken, login, setToken } from './client';
 
 function jsonResponse(body: unknown, status = 200): Response {
   return {
@@ -77,5 +77,19 @@ describe('api client', () => {
     expect(getToken()).toBeNull();
     setToken('tkn');
     expect(getToken()).toBe('tkn');
+  });
+
+  it('checkout sends POST request with items', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ id: 7, totalAmount: 200, status: 'Paid' }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const res = await checkout([{ productId: 1, quantity: 2 }]);
+
+    expect(res.id).toBe(7);
+    expect(res.totalAmount).toBe(200);
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('/api/public/checkout');
+    expect(init.method).toBe('POST');
+    expect(init.body).toBe(JSON.stringify({ items: [{ productId: 1, quantity: 2 }] }));
   });
 });

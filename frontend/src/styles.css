@@ -894,3 +894,45 @@ a {
     position: static;
   }
 }
+
+/* Out of stock overlay (photo stays visible, label on top) */
+.product-image,
+.product-modal-image,
+.cart-item-image {
+  position: relative;
+}
+
+.out-of-stock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: center;
+  padding: 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-modal-image .out-of-stock-overlay {
+  font-size: 18px;
+}
+
+/* Order success */
+.order-success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

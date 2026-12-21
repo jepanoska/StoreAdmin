@@ -41,3 +41,14 @@ export interface ProductQuery {
 export interface LoginResponse {
   token: string;
 }
+
+export interface CheckoutItem {
+  productId: number;
+  quantity: number;
+}
+
+export interface CheckoutResponse {
+  id: number;
+  totalAmount: number;
+  status: string;
+}

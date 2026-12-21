@@ -37,6 +37,7 @@ export function ProductCard({ product, onOpen, onAdd, cartQuantity = 0 }: Produc
             {product.name.slice(0, 1).toUpperCase()}
           </div>
         )}
+        {product.stock <= 0 && <div className="out-of-stock-overlay">Нет в наличии</div>}
       </div>
       <div className="product-body">
         {product.categoryName && <span className="product-category">{product.categoryName}</span>}

@@ -1,4 +1,12 @@
-import type { CategoryDto, LoginResponse, PagedResult, ProductDto, ProductQuery } from './types';
+import type {
+  CategoryDto,
+  CheckoutItem,
+  CheckoutResponse,
+  LoginResponse,
+  PagedResult,
+  ProductDto,
+  ProductQuery,
+} from './types';
 
 export const TOKEN_KEY = 'storeadmin_token';
 
@@ -92,5 +100,12 @@ export function login(username: string, password: string): Promise<LoginResponse
   return apiFetch<LoginResponse>('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify({ username, password }),
+  });
+}
+
+export function checkout(items: CheckoutItem[]): Promise<CheckoutResponse> {
+  return apiFetch<CheckoutResponse>('/api/public/checkout', {
+    method: 'POST',
+    body: JSON.stringify({ items }),
   });
 }

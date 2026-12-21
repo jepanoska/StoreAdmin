@@ -57,4 +57,18 @@ describe('ProductCard', () => {
     const img = screen.getByRole('img', { name: 'Ноутбук' });
     expect(img).toHaveAttribute('src', '/images/pic.png');
   });
+
+  it('shows out-of-stock overlay over photo and disables add-to-cart button', () => {
+    render(
+      <ProductCard
+        product={{ ...product, stock: 0, imagePath: 'images/pic.png' }}
+        onOpen={vi.fn()}
+        onAdd={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('img', { name: 'Ноутбук' })).toBeInTheDocument();
+    expect(screen.getByText('Нет в наличии', { selector: '.out-of-stock-overlay' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Нет в наличии' })).toBeDisabled();
+  });
 });

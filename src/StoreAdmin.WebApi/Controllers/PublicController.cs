@@ -15,11 +15,16 @@ public class PublicController : ControllerBase
 {
     private readonly IProductService _productService;
     private readonly ICategoryService _categoryService;
+    private readonly IOrderService _orderService;
 
-    public PublicController(IProductService productService, ICategoryService categoryService)
+    public PublicController(
+        IProductService productService,
+        ICategoryService categoryService,
+        IOrderService orderService)
     {
         _productService = productService;
         _categoryService = categoryService;
+        _orderService = orderService;
     }
 
     /// <summary>Каталог товаров (поиск, фильтр, сортировка, пагинация).</summary>
@@ -43,4 +48,16 @@ public class PublicController : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCategories()
         => Ok(await _categoryService.GetAllAsync());
+
+    /// <summary>Оформление заказа из корзины: создаёт заказ и уменьшает остатки товаров.</summary>
+    [HttpPost("checkout")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Checkout([FromBody] PurchaseRequestDto dto)
+    {
+        if (!ModelState.IsValid) return BadRequest(ModelState);
+
+        var order = await _orderService.PurchaseAsync(dto);
+        return Ok(order);
+    }
 }

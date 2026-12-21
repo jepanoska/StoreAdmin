@@ -50,7 +50,10 @@ public static class DbSeeder
         using var scope = services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        if (!db.Users.Any())
+        var usernames = db.Users.Select(u => u.Username).ToList();
+        var usersAdded = false;
+
+        if (!usernames.Contains("admin"))
         {
             db.Users.Add(new User
             {
@@ -58,14 +61,35 @@ public static class DbSeeder
                 PasswordHash = PasswordHasher.Hash("admin123"),
                 Role = "Admin"
             });
+            usersAdded = true;
+        }
+
+        if (!usernames.Contains("manager"))
+        {
             db.Users.Add(new User
             {
                 Username = "manager",
                 PasswordHash = PasswordHasher.Hash("manager123"),
                 Role = "Manager"
             });
+            usersAdded = true;
+        }
+
+        if (!usernames.Contains("customer"))
+        {
+            db.Users.Add(new User
+            {
+                Username = "customer",
+                PasswordHash = PasswordHasher.Hash("customer123"),
+                Role = "Customer"
+            });
+            usersAdded = true;
+        }
+
+        if (usersAdded)
+        {
             await db.SaveChangesAsync();
-            logger.LogInformation("Созданы пользователи admin/manager");
+            logger.LogInformation("Созданы/добавлены пользователи admin, manager, customer");
         }
 
         var categoryNames = DemoProducts.Select(p => p.Category).Distinct().ToList();
@@ -90,19 +114,30 @@ public static class DbSeeder
             var product = products.FirstOrDefault(p => p.Name == demo.Name);
             if (product is null)
             {
-                product = new Product { Name = demo.Name };
+                product = new Product
+                {
+                    Name = demo.Name,
+                    Description = demo.Description,
+                    Specifications = demo.Specifications,
+                    Price = demo.Price,
+                    Stock = demo.Stock,
+                    CategoryId = categoryIds[demo.Category],
+                    ImagePath = demo.ImagePath
+                };
                 db.Products.Add(product);
                 products.Add(product);
             }
-
-            product.Description = demo.Description;
-            product.Specifications = demo.Specifications;
-            product.Price = demo.Price;
-            product.Stock = demo.Stock;
-            product.CategoryId = categoryIds[demo.Category];
-            if (string.IsNullOrEmpty(product.ImagePath))
+            else
             {
-                product.ImagePath = demo.ImagePath;
+                // Обновляем описание/характеристики/категорию, но не трогаем остаток и цену,
+                // чтобы сохранялись покупки (списание остатка) и изменения администратора.
+                product.Description = demo.Description;
+                product.Specifications = demo.Specifications;
+                product.CategoryId = categoryIds[demo.Category];
+                if (string.IsNullOrEmpty(product.ImagePath))
+                {
+                    product.ImagePath = demo.ImagePath;
+                }
             }
         }
 
