@@ -1,47 +1,81 @@
 # StoreAdmin
 
-RESTful API панели администратора интернет-магазина на базе ASP.NET Core Web API. Решение построено по слоистой архитектуре и разделено на четыре независимых проекта: модели данных, репозитории, сервисы и веб-слой. Аутентификация и авторизация выполнены на основе JWT-токенов.
+RESTful API панели администратора интернет-магазина на базе ASP.NET Core Web API с клиентским веб-интерфейсом (витриной) на React + TypeScript. Решение построено по слоистой архитектуре и разделено на четыре независимых проекта: модели данных, репозитории, сервисы и веб-слой. Аутентификация и авторизация выполнены на основе JWT-токенов.
 
 ## Стек
 
 | Область | Технология |
 |---|---|
 | Платформа | .NET 8 |
-| Фреймворк | ASP.NET Core Web API |
+| Фреймворк API | ASP.NET Core Web API |
 | Доступ к данным | Entity Framework Core (Npgsql) |
 | База данных | PostgreSQL 16 |
 | Аутентификация | JWT (Microsoft.AspNetCore.Authentication.JwtBearer) |
 | Маппинг | AutoMapper |
-| Документация | Swagger / OpenAPI (Swashbuckle) |
-| Тестирование | xUnit, Moq, WebApplicationFactory |
+| Документация API | Swagger / OpenAPI (Swashbuckle) |
+| Frontend | React 18, TypeScript, Vite |
+| Тестирование backend | xUnit, Moq, WebApplicationFactory |
+| Тестирование frontend | Vitest, React Testing Library, jsdom |
 
 ## Архитектура решения
 
-| Проект | Назначение |
+| Проект / папка | Назначение |
 |---|---|
 | `src/StoreAdmin.Data` | Модели сущностей (User, Category, Product, Order, OrderItem) |
 | `src/StoreAdmin.Repositories` | Контекст БД, интерфейсы и реализации репозиториев, миграции |
 | `src/StoreAdmin.Services` | DTO с валидацией, интерфейсы и реализации сервисов, JWT, хеширование паролей |
-| `src/StoreAdmin.WebApi` | Контроллеры, настройка JWT, Swagger, AutoMapper |
-| `tests/StoreAdmin.Tests` | Модульные и интеграционные тесты |
+| `src/StoreAdmin.WebApi` | Контроллеры, настройка JWT, Swagger, AutoMapper, раздача статики |
+| `frontend` | Исходники клиентского интерфейса (React + TypeScript + Vite) |
+| `tests/StoreAdmin.Tests` | Модульные и интеграционные тесты backend |
 
-Зависимости направлены строго в одну сторону: `WebApi → Services → Repositories → Data`, что исключает циклические ссылки и упрощает сопровождение.
+Зависимости backend-проектов направлены строго в одну сторону: `WebApi → Services → Repositories → Data`, что исключает циклические ссылки и упрощает сопровождение.
 
 ## Возможности
+
+**Backend**
 
 - Полный CRUD по сущностям (категории, товары, заказы).
 - Пагинация, поиск, фильтрация и сортировка списка товаров.
 - Загрузка изображений товаров (файл сохраняется на диск, в БД хранится путь).
-- JWT-аутентификация; все маршруты защищены, удаление доступно только роли `Admin`.
+- JWT-аутентификация; административные маршруты защищены, удаление доступно только роли `Admin`.
 - Хеширование паролей PBKDF2.
 - Логирование в сервисах через `ILogger<T>`.
 - Документация Swagger с поддержкой Bearer-авторизации.
-- Модульные (Moq) и интеграционные (WebApplicationFactory) тесты.
+
+**Frontend**
+
+- Витрина магазина (доступна без авторизации): каталог товаров карточками, фильтр по категориям, поиск, сортировка, пагинация, карточка товара в модальном окне.
+- Страница «Вход в админку»: логин и пароль передаются в `POST /api/auth/login`, полученный JWT сохраняется и выполняется переход в Swagger UI (`/swagger`).
+- Автоматическая авторизация в Swagger UI: скрипт `swagger-auth.js` берёт токен из `localStorage` и подставляет его в Authorize — админские эндпоинты сразу доступны.
+- Адаптивная вёрстка, русскоязычный интерфейс.
+
+## Структура frontend
+
+```
+frontend/
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+├── index.html
+├── public/swagger-auth.js
+├── scripts/copy-to-wwwroot.mjs
+└── src/
+    ├── main.tsx, App.tsx, styles.css, browser.ts
+    ├── api/client.ts, api/types.ts
+    ├── auth (токен в localStorage, API-клиент)
+    ├── components/ (Header, ProductCard, ProductModal, Pagination)
+    ├── pages/ (CatalogPage, AdminLoginPage)
+    ├── utils/format.ts
+    └── тесты (*.test.ts, *.test.tsx)
+```
+
+Собранная статика фронтенда находится в `src/StoreAdmin.WebApi/wwwroot` и хранится в репозитории, поэтому для запуска на другом компьютере Node.js не требуется. Node.js нужен только для пересборки фронтенда.
 
 ## Требования
 
 - .NET 8 SDK
 - PostgreSQL 16 (порт 5432, пользователь `postgres`, пароль `postgres`)
+- Node.js 18+ — только для разработки/пересборки frontend (не требуется для запуска)
 
 ## Установка и запуск
 
@@ -55,16 +89,11 @@ cd StoreAdmin
 powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
 
-После запуска API доступно по адресу `http://localhost:5080/swagger`.
+После запуска:
 
-### Ручной запуск
-
-1. Укажите строку подключения в `src/StoreAdmin.WebApi/appsettings.json` (по умолчанию — `postgres`/`postgres`).
-2. Выполните:
-
-```powershell
-dotnet run --project src/StoreAdmin.WebApi
-```
+- витрина магазина — `http://localhost:5080/`
+- вход в админку — кнопка «Вход в админку» на витрине (`http://localhost:5080/#/admin`)
+- Swagger UI (консоль администратора) — `http://localhost:5080/swagger`
 
 Миграции и демонстрационные данные применяются автоматически при первом запуске.
 
@@ -75,19 +104,60 @@ dotnet run --project src/StoreAdmin.WebApi
 | `admin` | `admin123` | Admin |
 | `manager` | `manager123` | Manager |
 
+### Ручной запуск
+
+1. Укажите строку подключения в `src/StoreAdmin.WebApi/appsettings.json` (по умолчанию — `postgres`/`postgres`).
+2. Выполните:
+
+```powershell
+dotnet run --project src/StoreAdmin.WebApi
+```
+
+### Разработка frontend
+
+```powershell
+cd frontend
+npm install
+npm run dev      # dev-сервер Vite с прокси /api и /images на localhost:5080
+npm run build    # сборка и копирование в src/StoreAdmin.WebApi/wwwroot
+```
+
 ## Тестирование
+
+### Backend (15 тестов: 8 модульных + 7 интеграционных)
 
 ```powershell
 dotnet test
 ```
 
+### Frontend (17 тестов: 5 файлов, Vitest + Testing Library)
+
+```powershell
+cd frontend
+npm test
+```
+
+Результаты последнего прогона: [`TEST_RESULTS.md`](TEST_RESULTS.md) (сырые логи — в `test-results/`). Скриншоты интерфейса и сводка тестов — в `screenshots/`.
+
 ## Аутентификация
 
 1. `POST /api/auth/login` с телом `{"username":"admin","password":"admin123"}` возвращает JWT-токен.
 2. Передайте токен в заголовке `Authorization: Bearer <token>`.
-3. Запросы без токена возвращают `401 Unauthorized`.
+3. Запросы к административным маршрутам без токена возвращают `401 Unauthorized`.
+
+В веб-интерфейсе вход выполняется через страницу «Вход в админку»: после успешного логина токен сохраняется и происходит переход в Swagger UI с автоматической авторизацией.
 
 ## API
+
+### Публичные маршруты (без токена)
+
+| Метод | Маршрут | Описание |
+|---|---|---|
+| GET | `/api/public/products` | каталог товаров (поиск, категория, цена, сортировка, пагинация) |
+| GET | `/api/public/products/{id}` | карточка товара |
+| GET | `/api/public/categories` | список категорий |
+
+### Административные маршруты (требуется JWT)
 
 | Метод | Маршрут | Доступ |
 |---|---|---|
@@ -104,7 +174,7 @@ dotnet test
 Список товаров поддерживает параметры запроса:
 
 ```
-GET /api/products?search=ноут&categoryId=1&minPrice=1000&maxPrice=100000&sortBy=price&descending=true&page=1&pageSize=10
+GET /api/public/products?search=ноут&categoryId=1&minPrice=1000&maxPrice=100000&sortBy=price&descending=true&page=1&pageSize=10
 ```
 
 | Параметр | Описание |

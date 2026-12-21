@@ -5,43 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StoreAdmin — Результаты тестов</title>
 <style>
-  :root { --green:#1a7f37; --ok:#e6f4ea; --border:#d0d7de; --bg:#f6f8fa; }
+  :root { --green:#1a7f37; --border:#d0d7de; --bg:#f6f8fa; --blue:#1f4e8c; --blue-bg:#eaf1fb; --orange:#8a5a00; --orange-bg:#fdf1e3; --purple:#6b21a8; --purple-bg:#f3e8ff; }
   * { box-sizing: border-box; }
   body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: var(--bg); color: #1f2328; }
-  .wrap { max-width: 820px; margin: 32px auto; padding: 0 16px; }
+  .wrap { max-width: 900px; margin: 28px auto; padding: 0 16px; }
   h1 { font-size: 24px; margin: 0 0 4px; }
-  .sub { color: #57606a; margin-bottom: 20px; }
-  .summary { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; min-width: 140px; text-align: center; }
-  .card .num { font-size: 32px; font-weight: 700; }
+  .sub { color: #57606a; margin-bottom: 18px; font-size: 14px; }
+  .summary { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 22px; min-width: 130px; text-align: center; }
+  .card .num { font-size: 30px; font-weight: 700; }
   .card.passed .num { color: var(--green); }
-  .card .label { color: #57606a; font-size: 13px; }
-  .group { background: #fff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
-  .group h2 { font-size: 15px; margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--border); background: #fbfcfd; }
-  ul { list-style: none; margin: 0; padding: 8px 16px; }
-  li { padding: 8px 0; border-bottom: 1px solid #eee; font-family: Consolas, monospace; font-size: 13px; }
+  .card .label { color: #57606a; font-size: 12px; }
+  .group { background: #fff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 14px; overflow: hidden; }
+  .group h2 { font-size: 14px; margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--border); background: #fbfcfd; }
+  ul { list-style: none; margin: 0; padding: 6px 16px; }
+  li { padding: 5px 0; border-bottom: 1px solid #eef1f4; font-family: Consolas, monospace; font-size: 12.5px; }
   li:last-child { border-bottom: none; }
-  .check { color: var(--green); font-weight: bold; margin-right: 10px; }
-  .badge { display:inline-block; padding:2px 8px; border-radius:12px; font-size:11px; margin-left:8px; }
-  .badge.unit { background:#eaf1fb; color:#1f4e8c; }
-  .badge.int { background:#fdf1e3; color:#8a5a00; }
-  .footer { color:#57606a; font-size:12px; margin-top:20px; }
+  .check { color: var(--green); font-weight: bold; margin-right: 8px; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 10px; margin-left: 8px; font-family: "Segoe UI", Arial, sans-serif; }
+  .badge.unit { background: var(--blue-bg); color: var(--blue); }
+  .badge.int { background: var(--orange-bg); color: var(--orange); }
+  .badge.fe { background: var(--purple-bg); color: var(--purple); }
+  .footer { color:#57606a; font-size:12px; margin-top:16px; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <h1>StoreAdmin — результаты тестов</h1>
-    <div class="sub">Проект: StoreAdmin.Tests · Платформа: .NET 8 (net8.0) · Фреймворк: xUnit</div>
+    <div class="sub">Дата: 21.12.2026 · Backend: .NET 8 / xUnit · Frontend: Vitest / Testing Library</div>
 
     <div class="summary">
-      <div class="card passed"><div class="num">11</div><div class="label">Всего тестов</div></div>
-      <div class="card passed"><div class="num">11</div><div class="label">Пройдено</div></div>
+      <div class="card passed"><div class="num">32</div><div class="label">Всего тестов</div></div>
+      <div class="card passed"><div class="num">32</div><div class="label">Пройдено</div></div>
       <div class="card"><div class="num">0</div><div class="label">Не пройдено</div></div>
       <div class="card"><div class="num">0</div><div class="label">Пропущено</div></div>
     </div>
 
     <div class="group">
-      <h2>Модульные тесты (Unit) — 8</h2>
+      <h2>Backend: модульные тесты (Unit) — 8</h2>
       <ul>
         <li><span class="check">✔</span>ProductDtoValidationTests.Invalid_DTO_Returns_ValidationErrors<span class="badge unit">unit</span></li>
         <li><span class="check">✔</span>ProductDtoValidationTests.Valid_DTO_Passes_Validation<span class="badge unit">unit</span></li>
@@ -55,15 +56,30 @@
     </div>
 
     <div class="group">
-      <h2>Интеграционные тесты (Integration) — 3</h2>
+      <h2>Backend: интеграционные тесты (Integration) — 7</h2>
       <ul>
         <li><span class="check">✔</span>ProductsApiTests.Get_Products_Without_Token_Returns_401<span class="badge int">integration</span></li>
         <li><span class="check">✔</span>ProductsApiTests.Get_Products_With_Token_Returns_200<span class="badge int">integration</span></li>
         <li><span class="check">✔</span>ProductsApiTests.Login_With_Valid_Credentials_Returns_Token<span class="badge int">integration</span></li>
+        <li><span class="check">✔</span>PublicApiTests.Get_Public_Products_Without_Token_Returns_200<span class="badge int">integration</span></li>
+        <li><span class="check">✔</span>PublicApiTests.Get_Public_Categories_Without_Token_Returns_200<span class="badge int">integration</span></li>
+        <li><span class="check">✔</span>PublicApiTests.Get_Public_Product_Existing_Returns_200<span class="badge int">integration</span></li>
+        <li><span class="check">✔</span>PublicApiTests.Get_Public_Product_Missing_Returns_404<span class="badge int">integration</span></li>
       </ul>
     </div>
 
-    <div class="footer">Итог: Пройдено — 11 · Не пройдено — 0 · Пропущено — 0 · Длительность ~1 с</div>
+    <div class="group">
+      <h2>Frontend: Vitest + Testing Library — 17</h2>
+      <ul>
+        <li><span class="check">✔</span>api/client.test.ts — buildProductQuery (2), api client (4)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>utils/format.test.ts — formatPrice (1), stockLabel (3)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>components/ProductCard.test.tsx (2)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>pages/CatalogPage.test.tsx (2)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>pages/AdminLoginPage.test.tsx (3)<span class="badge fe">frontend</span></li>
+      </ul>
+    </div>
+
+    <div class="footer">Итог: Backend 15/15 · Frontend 17/17 · Всего 32/32 · Не пройдено 0 · Пропущено 0</div>
   </div>
 </body>
 </html>

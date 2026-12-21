@@ -104,12 +104,14 @@ using (var scope = app.Services.CreateScope())
 // --- Middleware ---
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-if (app.Environment.IsDevelopment())
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+    // Скрипт автоматически подставляет JWT из localStorage в Authorize
+    c.InjectJavascript("/swagger-auth.js");
+});
 
+app.UseDefaultFiles();
 app.UseStaticFiles();
 
 app.UseAuthentication();

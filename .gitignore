@@ -11,5 +11,9 @@ obj/
 # загруженные изображения (генерируются во время работы)
 src/StoreAdmin.WebApi/wwwroot/images/
 
+# frontend
+frontend/node_modules/
+frontend/dist/
+
 # логи
 *.log

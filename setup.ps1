@@ -102,7 +102,8 @@ Write-Host "    Сборка успешна." -ForegroundColor Green
 Write-Host ""
 Write-Host "[4/4] Запускаю API..." -ForegroundColor Cyan
 Write-Host ""
-Write-Host "    Готово! Открой в браузере:  http://localhost:5080/swagger" -ForegroundColor Green
+Write-Host "    Витрина:  http://localhost:5080/" -ForegroundColor Green
+Write-Host "    Админка:  http://localhost:5080/swagger (кнопка 'Вход в админку' на витрине)" -ForegroundColor Green
 Write-Host "    Логин: admin / admin123   (менеджер: manager / manager123)" -ForegroundColor Green
 Write-Host "    Остановить сервер: нажми Ctrl+C" -ForegroundColor DarkGray
 Write-Host ""
