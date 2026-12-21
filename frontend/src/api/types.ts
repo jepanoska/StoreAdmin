@@ -2,6 +2,7 @@ export interface ProductDto {
   id: number;
   name: string;
   description?: string | null;
+  specifications?: string | null;
   price: number;
   stock: number;
   imagePath?: string | null;

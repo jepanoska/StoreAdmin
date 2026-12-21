@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AdminLoginPage } from './pages/AdminLoginPage';
+import { CartPage } from './pages/CartPage';
 import { CatalogPage } from './pages/CatalogPage';
 
 function getRoute(): string {
@@ -16,5 +17,6 @@ export default function App() {
   }, []);
 
   if (route.startsWith('#/admin')) return <AdminLoginPage />;
+  if (route.startsWith('#/cart')) return <CartPage />;
   return <CatalogPage />;
 }

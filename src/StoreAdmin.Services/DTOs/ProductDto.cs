@@ -14,6 +14,9 @@ public class ProductDto
     [StringLength(1000)]
     public string? Description { get; set; }
 
+    [StringLength(2000)]
+    public string? Specifications { get; set; }
+
     [Range(0.01, 1000000, ErrorMessage = "Цена должна быть от 0.01 до 1 000 000")]
     public decimal Price { get; set; }
 

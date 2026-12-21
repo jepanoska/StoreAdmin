@@ -1,14 +1,14 @@
   ╨Ю╨┐╤А╨╡╨┤╨╡╨╗╨╡╨╜╨╕╨╡ ╨┐╤А╨╛╨╡╨║╤В╨╛╨▓ ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П...
   ╨Т╤Б╨╡ ╨┐╤А╨╛╨╡╨║╤В╤Л ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╤Л ╨┤╨╗╤П ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П.
-  StoreAdmin.Data -> D:\oop\src\StoreAdmin.Data\bin\Debug\net8.0\StoreAdmin.Data.dll
-  StoreAdmin.Repositories -> D:\oop\src\StoreAdmin.Repositories\bin\Debug\net8.0\StoreAdmin.Repositories.dll
-  StoreAdmin.Services -> D:\oop\src\StoreAdmin.Services\bin\Debug\net8.0\StoreAdmin.Services.dll
-  StoreAdmin.WebApi -> D:\oop\src\StoreAdmin.WebApi\bin\Debug\net8.0\StoreAdmin.WebApi.dll
-  StoreAdmin.Tests -> D:\oop\tests\StoreAdmin.Tests\bin\Debug\net8.0\StoreAdmin.Tests.dll
-╨в╨╡╤Б╤В╨╛╨▓╤Л╨╣ ╨╖╨░╨┐╤Г╤Б╨║ ╨┤╨╗╤П D:\oop\tests\StoreAdmin.Tests\bin\Debug\net8.0\StoreAdmin.Tests.dll (.NETCoreApp,Version=v8.0)
+  StoreAdmin.Data -> D:\oop\src\StoreAdmin.Data\bin\Release\net8.0\StoreAdmin.Data.dll
+  StoreAdmin.Repositories -> D:\oop\src\StoreAdmin.Repositories\bin\Release\net8.0\StoreAdmin.Repositories.dll
+  StoreAdmin.Services -> D:\oop\src\StoreAdmin.Services\bin\Release\net8.0\StoreAdmin.Services.dll
+  StoreAdmin.WebApi -> D:\oop\src\StoreAdmin.WebApi\bin\Release\net8.0\StoreAdmin.WebApi.dll
+  StoreAdmin.Tests -> D:\oop\tests\StoreAdmin.Tests\bin\Release\net8.0\StoreAdmin.Tests.dll
+╨в╨╡╤Б╤В╨╛╨▓╤Л╨╣ ╨╖╨░╨┐╤Г╤Б╨║ ╨┤╨╗╤П D:\oop\tests\StoreAdmin.Tests\bin\Release\net8.0\StoreAdmin.Tests.dll (.NETCoreApp,Version=v8.0)
 ╨Т╨╡╤А╤Б╨╕╤П VSTest 17.11.2 (x64)
 
 ╨Ч╨░╨┐╤Г╤Б╨║ ╨▓╤Л╨┐╨╛╨╗╨╜╨╡╨╜╨╕╤П ╤В╨╡╤Б╤В╨╛╨▓; ╨┐╨╛╨┤╨╛╨╢╨┤╨╕╤В╨╡...
 ╨Ю╨▒╤Й╨╡╨╡ ╨║╨╛╨╗╨╕╤З╨╡╤Б╤В╨▓╨╛ ╤В╨╡╤Б╤В╨╛╨▓╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓ (1), ╤Б╨╛╨╛╤В╨▓╨╡╤В╤Б╤В╨▓╤Г╤О╤Й╨╕╤Е ╤Г╨║╨░╨╖╨░╨╜╨╜╨╛╨╝╤Г ╤И╨░╨▒╨╗╨╛╨╜╤Г.
 
-╨Я╤А╨╛╨╣╨┤╨╡╨╜!   : ╨╜╨╡ ╨┐╤А╨╛╨╣╨┤╨╡╨╜╨╛     0, ╨┐╤А╨╛╨╣╨┤╨╡╨╜╨╛    15, ╨┐╤А╨╛╨┐╤Г╤Й╨╡╨╜╨╛     0, ╨▓╤Б╨╡╨│╨╛    15, ╨┤╨╗╨╕╤В╨╡╨╗╤М╨╜╨╛╤Б╤В╤М 909 ms. - StoreAdmin.Tests.dll (net8.0)
+╨Я╤А╨╛╨╣╨┤╨╡╨╜!   : ╨╜╨╡ ╨┐╤А╨╛╨╣╨┤╨╡╨╜╨╛     0, ╨┐╤А╨╛╨╣╨┤╨╡╨╜╨╛    15, ╨┐╤А╨╛╨┐╤Г╤Й╨╡╨╜╨╛     0, ╨▓╤Б╨╡╨│╨╛    15, ╨┤╨╗╨╕╤В╨╡╨╗╤М╨╜╨╛╤Б╤В╤М 984 ms. - StoreAdmin.Tests.dll (net8.0)

@@ -13,6 +13,10 @@ public class Product
     [StringLength(1000)]
     public string? Description { get; set; }
 
+    /// <summary>Характеристики товара: по строке на характеристику, формат «Ключ: значение».</summary>
+    [StringLength(2000)]
+    public string? Specifications { get; set; }
+
     [Range(0.01, 1000000)]
     public decimal Price { get; set; }
 

@@ -36,9 +36,9 @@ export function AdminLoginPage() {
       <Header admin />
       <main className="container main login-wrap">
         <form className="login-card" onSubmit={handleSubmit} noValidate>
-          <h1>Вход в админку</h1>
+          <h1>Войти</h1>
           <p className="login-sub">
-            После входа откроется консоль Swagger с автоматической авторизацией.
+            Авторизация администратора: после входа откроется консоль Swagger с автоматической авторизацией.
           </p>
 
           <label className="field">

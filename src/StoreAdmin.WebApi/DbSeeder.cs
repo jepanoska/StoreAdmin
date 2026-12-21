@@ -5,9 +5,45 @@ using StoreAdmin.Services.Implementations;
 
 namespace StoreAdmin.WebApi;
 
-/// <summary>Наполнение БД демо-данными при первом запуске.</summary>
+/// <summary>Наполнение БД демо-данными при запуске (идемпотентно).</summary>
 public static class DbSeeder
 {
+    private sealed record DemoProduct(
+        string Category,
+        string Name,
+        string Description,
+        string Specifications,
+        decimal Price,
+        int Stock);
+
+    private static readonly DemoProduct[] DemoProducts =
+    {
+        new("Ноутбуки", "Ноутбук Dell XPS 13",
+            "Компактный ультрабук для работы и учёбы.",
+            "Экран: 13.4\" OLED\nПроцессор: Intel Core i7-1360P\nОЗУ: 16 ГБ\nНакопитель: SSD 512 ГБ\nВес: 1.26 кг",
+            120000, 5),
+        new("Ноутбуки", "Ноутбук Lenovo ThinkPad",
+            "Надёжный бизнес-ноутбук с классической клавиатурой.",
+            "Экран: 14\" IPS\nПроцессор: Intel Core i5-1335U\nОЗУ: 16 ГБ\nНакопитель: SSD 512 ГБ\nВес: 1.4 кг",
+            95000, 12),
+        new("Смартфоны", "iPhone 15 Pro",
+            "Флагманский смартфон Apple в титановом корпусе.",
+            "Экран: 6.1\" Super Retina XDR\nПроцессор: A17 Pro\nПамять: 256 ГБ\nКамера: 48 Мп\nАвтономность: до 23 ч видео",
+            150000, 8),
+        new("Смартфоны", "Samsung Galaxy S24",
+            "Компактный флагман Samsung с ярким экраном.",
+            "Экран: 6.2\" Dynamic AMOLED 2X\nПроцессор: Exynos 2400\nПамять: 256 ГБ\nКамера: 50 Мп\nАккумулятор: 4000 мА·ч",
+            90000, 20),
+        new("Аксессуары", "Мышь Logitech MX Master",
+            "Эргономичная беспроводная мышь для работы.",
+            "Подключение: Bluetooth / USB-ресивер\nСенсор: 8000 DPI\nПитание: до 70 дней\nКнопок: 7",
+            8500, 50),
+        new("Аксессуары", "Клавиатура Keychron K2",
+            "Компактная механическая клавиатура с подсветкой.",
+            "Раскладка: 75% (84 клавиши)\nПереключатели: Gateron Brown\nПодключение: Bluetooth / USB-C\nПодсветка: RGB",
+            11000, 30),
+    };
+
     public static async Task SeedAsync(IServiceProvider services, ILogger logger)
     {
         using var scope = services.CreateScope();
@@ -31,24 +67,41 @@ public static class DbSeeder
             logger.LogInformation("Созданы пользователи admin/manager");
         }
 
-        if (!db.Categories.Any())
-        {
-            var laptops = new Category { Name = "Ноутбуки" };
-            var phones = new Category { Name = "Смартфоны" };
-            var accessories = new Category { Name = "Аксессуары" };
-            db.Categories.AddRange(laptops, phones, accessories);
-            await db.SaveChangesAsync();
+        var categoryNames = DemoProducts.Select(p => p.Category).Distinct().ToList();
+        var categories = db.Categories.ToList();
 
-            db.Products.AddRange(
-                new Product { Name = "Ноутбук Dell XPS 13", Description = "Ультрабук 13\"", Price = 120000, Stock = 5, CategoryId = laptops.Id },
-                new Product { Name = "Ноутбук Lenovo ThinkPad", Description = "Бизнес-ноутбук", Price = 95000, Stock = 12, CategoryId = laptops.Id },
-                new Product { Name = "iPhone 15 Pro", Description = "Флагман Apple", Price = 150000, Stock = 8, CategoryId = phones.Id },
-                new Product { Name = "Samsung Galaxy S24", Description = "Флагман Samsung", Price = 90000, Stock = 20, CategoryId = phones.Id },
-                new Product { Name = "Мышь Logitech MX Master", Description = "Беспроводная мышь", Price = 8500, Stock = 50, CategoryId = accessories.Id },
-                new Product { Name = "Клавиатура Keychron K2", Description = "Механическая клавиатура", Price = 11000, Stock = 30, CategoryId = accessories.Id }
-            );
-            await db.SaveChangesAsync();
-            logger.LogInformation("Созданы демо-категории и товары");
+        foreach (var name in categoryNames)
+        {
+            if (categories.All(c => c.Name != name))
+            {
+                var category = new Category { Name = name };
+                db.Categories.Add(category);
+                categories.Add(category);
+            }
         }
+        await db.SaveChangesAsync();
+
+        var categoryIds = categories.ToDictionary(c => c.Name, c => c.Id);
+        var products = db.Products.ToList();
+
+        foreach (var demo in DemoProducts)
+        {
+            var product = products.FirstOrDefault(p => p.Name == demo.Name);
+            if (product is null)
+            {
+                product = new Product { Name = demo.Name };
+                db.Products.Add(product);
+                products.Add(product);
+            }
+
+            product.Description = demo.Description;
+            product.Specifications = demo.Specifications;
+            product.Price = demo.Price;
+            product.Stock = demo.Stock;
+            product.CategoryId = categoryIds[demo.Category];
+        }
+
+        await db.SaveChangesAsync();
+        logger.LogInformation("Демо-данные категорий и товаров актуальны");
     }
 }

@@ -128,6 +128,10 @@ namespace StoreAdmin.Repositories.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
 
+                    b.Property<string>("Specifications")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
                     b.Property<int>("Stock")
                         .HasColumnType("integer");
 

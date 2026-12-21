@@ -4,8 +4,17 @@ import userEvent from '@testing-library/user-event';
 import { AdminLoginPage } from './AdminLoginPage';
 import { redirectTo } from '../browser';
 import { TOKEN_KEY } from '../api/client';
+import { CartProvider } from '../cart/CartContext';
 
 vi.mock('../browser', () => ({ redirectTo: vi.fn() }));
+
+function renderPage() {
+  return render(
+    <CartProvider>
+      <AdminLoginPage />
+    </CartProvider>,
+  );
+}
 
 describe('AdminLoginPage', () => {
   beforeEach(() => {
@@ -15,7 +24,7 @@ describe('AdminLoginPage', () => {
 
   it('shows validation error for empty fields', async () => {
     const user = userEvent.setup();
-    render(<AdminLoginPage />);
+    renderPage();
 
     await user.click(screen.getByRole('button', { name: 'Войти' }));
 
@@ -30,7 +39,7 @@ describe('AdminLoginPage', () => {
     );
 
     const user = userEvent.setup();
-    render(<AdminLoginPage />);
+    renderPage();
 
     await user.type(screen.getByPlaceholderText('admin'), 'admin');
     await user.type(screen.getByPlaceholderText('••••••'), 'admin123');
@@ -51,7 +60,7 @@ describe('AdminLoginPage', () => {
     );
 
     const user = userEvent.setup();
-    render(<AdminLoginPage />);
+    renderPage();
 
     await user.type(screen.getByPlaceholderText('admin'), 'admin');
     await user.type(screen.getByPlaceholderText('••••••'), 'wrong');

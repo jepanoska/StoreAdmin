@@ -46,6 +46,8 @@ public class PublicApiTests : IClassFixture<CustomWebApplicationFactory>
             var product = new Product
             {
                 Name = "Публичный товар",
+                Description = "Краткое описание",
+                Specifications = "Экран: 13\"\nОЗУ: 16 ГБ",
                 Price = 100,
                 Stock = 1,
                 CategoryId = category.Id
@@ -63,6 +65,8 @@ public class PublicApiTests : IClassFixture<CustomWebApplicationFactory>
         var dto = await response.Content.ReadFromJsonAsync<ProductResponse>();
         Assert.NotNull(dto);
         Assert.Equal("Публичный товар", dto!.Name);
+        Assert.Equal("Краткое описание", dto.Description);
+        Assert.Contains("ОЗУ: 16 ГБ", dto.Specifications);
     }
 
     [Fact]
@@ -79,5 +83,7 @@ public class PublicApiTests : IClassFixture<CustomWebApplicationFactory>
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public string? Specifications { get; set; }
     }
 }

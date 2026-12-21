@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { fetchCategories, fetchProduct, fetchProducts } from '../api/client';
 import type { CategoryDto, ProductDto } from '../api/types';
+import { useCart } from '../cart/CartContext';
 import { Header } from '../components/Header';
 import { Pagination } from '../components/Pagination';
 import { ProductCard } from '../components/ProductCard';
@@ -9,6 +10,7 @@ import { ProductModal } from '../components/ProductModal';
 const PAGE_SIZE = 8;
 
 export function CatalogPage() {
+  const { addItem, getQuantity } = useCart();
   const [categories, setCategories] = useState<CategoryDto[]>([]);
   const [products, setProducts] = useState<ProductDto[]>([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -155,7 +157,13 @@ export function CatalogPage() {
         {!loading && !error && products.length > 0 && (
           <div className="product-grid">
             {products.map((p) => (
-              <ProductCard key={p.id} product={p} onOpen={handleOpenProduct} />
+              <ProductCard
+                key={p.id}
+                product={p}
+                onOpen={handleOpenProduct}
+                onAdd={addItem}
+                cartQuantity={getQuantity(p.id)}
+              />
             ))}
           </div>
         )}
@@ -163,7 +171,14 @@ export function CatalogPage() {
         <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
       </main>
 
-      {selected && <ProductModal product={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <ProductModal
+          product={selected}
+          onClose={() => setSelected(null)}
+          onAdd={addItem}
+          cartQuantity={getQuantity(selected.id)}
+        />
+      )}
 
       <footer className="site-footer">
         <div className="container">StoreAdmin — демонстрационный магазин</div>

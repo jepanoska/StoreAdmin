@@ -1,10 +1,13 @@
 import { clearToken, getToken } from '../api/client';
+import { useCart } from '../cart/CartContext';
 
 interface HeaderProps {
   admin?: boolean;
 }
 
 export function Header({ admin = false }: HeaderProps) {
+  const { totalItems } = useCart();
+
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -32,9 +35,15 @@ export function Header({ admin = false }: HeaderProps) {
               )}
             </>
           ) : (
-            <a href="#/admin" className="btn btn-primary">
-              Вход в админку
-            </a>
+            <>
+              <a href="#/cart" className="cart-link" aria-label="Корзина">
+                Корзина
+                {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
+              </a>
+              <a href="#/admin" className="btn btn-primary">
+                Войти
+              </a>
+            </>
           )}
         </nav>
       </div>

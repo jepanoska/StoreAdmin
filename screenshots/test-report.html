@@ -8,7 +8,7 @@
   :root { --green:#1a7f37; --border:#d0d7de; --bg:#f6f8fa; --blue:#1f4e8c; --blue-bg:#eaf1fb; --orange:#8a5a00; --orange-bg:#fdf1e3; --purple:#6b21a8; --purple-bg:#f3e8ff; }
   * { box-sizing: border-box; }
   body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: var(--bg); color: #1f2328; }
-  .wrap { max-width: 900px; margin: 28px auto; padding: 0 16px; }
+  .wrap { max-width: 920px; margin: 28px auto; padding: 0 16px; }
   h1 { font-size: 24px; margin: 0 0 4px; }
   .sub { color: #57606a; margin-bottom: 18px; font-size: 14px; }
   .summary { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -35,8 +35,8 @@
     <div class="sub">Дата: 21.12.2026 · Backend: .NET 8 / xUnit · Frontend: Vitest / Testing Library</div>
 
     <div class="summary">
-      <div class="card passed"><div class="num">32</div><div class="label">Всего тестов</div></div>
-      <div class="card passed"><div class="num">32</div><div class="label">Пройдено</div></div>
+      <div class="card passed"><div class="num">43</div><div class="label">Всего тестов</div></div>
+      <div class="card passed"><div class="num">43</div><div class="label">Пройдено</div></div>
       <div class="card"><div class="num">0</div><div class="label">Не пройдено</div></div>
       <div class="card"><div class="num">0</div><div class="label">Пропущено</div></div>
     </div>
@@ -69,17 +69,19 @@
     </div>
 
     <div class="group">
-      <h2>Frontend: Vitest + Testing Library — 17</h2>
+      <h2>Frontend: Vitest + Testing Library — 28 (7 файлов)</h2>
       <ul>
-        <li><span class="check">✔</span>api/client.test.ts — buildProductQuery (2), api client (4)<span class="badge fe">frontend</span></li>
-        <li><span class="check">✔</span>utils/format.test.ts — formatPrice (1), stockLabel (3)<span class="badge fe">frontend</span></li>
-        <li><span class="check">✔</span>components/ProductCard.test.tsx (2)<span class="badge fe">frontend</span></li>
-        <li><span class="check">✔</span>pages/CatalogPage.test.tsx (2)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>api/client.test.ts (6)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>utils/format.test.ts (4)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>cart/CartContext.test.tsx (5)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>components/ProductCard.test.tsx (4)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>pages/CartPage.test.tsx (3)<span class="badge fe">frontend</span></li>
+        <li><span class="check">✔</span>pages/CatalogPage.test.tsx (3)<span class="badge fe">frontend</span></li>
         <li><span class="check">✔</span>pages/AdminLoginPage.test.tsx (3)<span class="badge fe">frontend</span></li>
       </ul>
     </div>
 
-    <div class="footer">Итог: Backend 15/15 · Frontend 17/17 · Всего 32/32 · Не пройдено 0 · Пропущено 0</div>
+    <div class="footer">Итог: Backend 15/15 · Frontend 28/28 · Всего 43/43 · Не пройдено 0 · Пропущено 0</div>
   </div>
 </body>
 </html>
