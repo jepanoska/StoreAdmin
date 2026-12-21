@@ -37,9 +37,6 @@ export function AdminLoginPage() {
       <main className="container main login-wrap">
         <form className="login-card" onSubmit={handleSubmit} noValidate>
           <h1>Войти</h1>
-          <p className="login-sub">
-            Авторизация администратора: после входа откроется консоль Swagger с автоматической авторизацией.
-          </p>
 
           <label className="field">
             <span>Имя пользователя</span>
@@ -72,9 +69,6 @@ export function AdminLoginPage() {
             {loading ? 'Выполняется вход…' : 'Войти'}
           </button>
 
-          <div className="login-hint">
-            Демо-доступ: <code>admin</code> / <code>admin123</code>
-          </div>
           <a href="#/" className="back-link">
             ← Вернуться в магазин
           </a>
